@@ -20,7 +20,15 @@ Food ordering web app with separate Customer and Vendor portals, built using Spr
 - Apache Maven
 - Node.js & npm
 
-### 1. Start the Backend
+ 1. Start the Backend
 ```bash
 cd backend
 mvn spring-boot:run
+2. Start the Frontend
+cd Frontend
+npm install
+npm run dev
+
+Open http://localhost:5173 in your browser.
+
+
