@@ -1,50 +1,57 @@
-# customer-and-vendor-food-ordering-portal
-Food ordering web app with separate Customer and Vendor portals, built using Spring Boot, JWT authentication, H2/MySQL, and React (Vite)
-<img width="1917" height="847" alt="Screenshot 2026-12-19 161828" src="https://github.com/user-attachments/assets/30a87a67-df55-4800-b836-098aae9ead2c" />
-<img width="1897" height="857" alt="Screenshot 2026-12-19 161752" src="https://github.com/user-attachments/assets/5a5333a8-bc4d-4af9-a95e-c040aa45c3c9" />
+# Spring Boot Backend
 
-# customer-and-vendor-food-ordering-portal
+This backend lives in its own `backend/` folder so it stays separate from the Vite frontend.
 
-Full-stack food ordering web app with separate Customer and Vendor portals, built using Spring Boot, JWT authentication, H2/MySQL, and React (Vite).
+## Stack included
 
-<!-- Keep your two uploaded screenshot links right here -->
+- Spring Web for REST APIs
+- Spring Security with stateless JWT authentication
+- BCrypt password hashing
+- Spring Data JPA with Hibernate
+- H2 by default and optional MySQL profile
+- Jakarta Validation on request DTOs
+- Lombok in entity and DTO code
+- Method-level security with `@PreAuthorize`
+- CORS configured for local frontend development
 
-## Key Features
-- **Role-Based Authentication:** Separate Customer and Vendor login/registration secured with Spring Security and JWT.
-- **Customer Portal:** Browse shops and menus, add items to the cart, place orders, track active order status, and rate completed orders.
-- **Vendor Portal:** Manage shop availability (open/closed) and update incoming order statuses in the shop queue.
-- **Database Flexibility:** Runs out of the box with an in-memory H2 database, with a MySQL configuration profile included.
+## Main API routes
 
-## Tech Stack
-- **Backend:** Java 21, Spring Boot, Spring Security (JWT), Spring Data JPA, Hibernate, Maven
-- **Frontend:** React, Vite, React Router
-- **Database:** H2 (default) / MySQL
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/auth/me`
+- `GET /api/shops`
+- `GET /api/shops/{shopId}`
+- `POST /api/orders`
+- `GET /api/orders/me`
+- `POST /api/orders/{orderId}/rating`
+- `GET /api/vendor/orders`
+- `PATCH /api/vendor/shops/{shopId}/status`
+- `PATCH /api/vendor/orders/{orderId}/status`
 
-## How to Run Locally
+## Demo users
 
-### Prerequisites
-- Java 21 (JDK)
-- Apache Maven
-- Node.js & npm
+- Customer: `customer@example.com` / `password123`
+- Vendor: `vendor@example.com` / `password123`
+- Admin: `admin@example.com` / `password123`
 
-### 1. Start the Backend
+## Run
+
+From the `backend/` folder:
+
 ```bash
-cd backend
 mvn spring-boot:run
 ```
-- The backend runs on `http://localhost:8080`.
-- H2 Console is available at `http://localhost:8080/h2-console` (JDBC URL: `jdbc:h2:mem:foodapp`, User: `SA`).
 
-### 2. Start the Frontend
-Open a second terminal:
+To use MySQL instead of H2:
+
 ```bash
-cd Frontend
-npm install
-npm run dev
+mvn spring-boot:run -Dspring-boot.run.profiles=mysql
 ```
-- Open `http://localhost:5173` in your browser.
 
-## Demo Login
-Use the **Customer Demo** or **Vendor Demo** buttons on the login page to quickly test both portals.
+Update `src/main/resources/application-mysql.yml` with your real MySQL credentials first.
 
+## Frontend integration notes
 
+- Send the JWT as `Authorization: Bearer <token>`
+- Local CORS is open for `http://localhost:5173` and `http://localhost:3000`
+- Roles are `CUSTOMER`, `VENDOR`, and `ADMIN`
