@@ -1,3 +1,6 @@
+<img width="1917" height="847" alt="Screenshot 2026-12-19 161828" src="https://github.com/user-attachments/assets/c855ba6a-8874-4d4b-b3f9-4ecf9e05fbe5" />
+<img width="1897" height="857" alt="Screenshot 2026-12-19 161752" src="https://github.com/user-attachments/assets/f8838d29-20a0-4f90-9ee9-593b02165d70" />
+
 # Spring Boot Backend
 
 This backend lives in its own `backend/` folder so it stays separate from the Vite frontend.
